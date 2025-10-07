@@ -1,0 +1,64 @@
+
+
+Docker-Streaming/
+|
+|_ media-mtx/                    # ← Se mapea completo al contenedor
+|  |_ mediamtx (binario)
+|  |_ mediamtx.yml (config)      # ← Se edita en el host
+|  |_ (otros archivos)
+|
+|_ multionvifserver/             # ← Se mapea completo al contenedor
+|  |_ multionvifserver (binario)
+|  |_ start.sh
+|  |_ onvif.cfg (config)         # ← Se edita en el host
+|  |_ (otros archivos)
+|
+|
+|_ Scripts/
+|    |_start-streaming.sh
+|    |_ stop-streaming.sh
+|    |_ update-streaming.sh
+|
+|_ Dockerfile
+|_ entrypoint.sh
+|_ Docker-compose.yml
+
+
+
+##################################
+
+# crear imagen Docker
+sudo docker build -t streaming-server .   
+
+
+
+  # Reinicio rápido del contenedor
+sudo docker restart streaming-container
+
+# logs del contenedor 
+ sudo docker logs streaming-container
+
+ # Entrar al contenedor 
+ docker exec -it streaming-container bash
+
+# Descargar e instalar Docker Compose
+sudo curl -L "https://github.com/docker/compose/releases/latest/download/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+
+# Dar permisos de ejecución
+sudo chmod +x /usr/local/bin/docker-compose
+
+# Verificar instalación
+docker-compose version
+
+
+Esta imagen y contenedor DOCKER levanta los sevicios de MEDIAMTX y MULTI-ONVIF-SERVER los archivos de configuracion
+los configuramos en este directorio e impactan en el contenedor, tenemos scripts para iniciar y detener el docker-compose
+
+# ¿Por qué es mejor Docker Compose?
+
+# Aspecto	               Docker Run	                     Docker Compose
+Configuración	       Múltiples parámetros	              Un archivo YAML
+Versionado	             Difícil	                       Fácil con Git
+Mantenimiento	          Complicado	                        Simple
+Escalabilidad	           Limitado	                     Fácil agregar servicios
+Portabilidad	            Difícil	                        Muy portable
